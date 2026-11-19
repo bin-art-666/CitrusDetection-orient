@@ -1,0 +1,7 @@
+path: datasets/citdet
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: fruit_on_tree
+  1: fruit_on_ground

@@ -1,0 +1,17 @@
+# 50-epoch profile for YOLO26m. Identical to train_gpu50.yaml except batch.
+# batch=4 is the measured optimum on this 16 GB card: batch 4 runs 22.1 s/epoch at
+# 10.9 GB, while batch 6 reached 15.6 GB and ran 26.6 s/epoch (20% slower), because
+# near-full VRAM causes allocator stalls rather than extra parallelism. The GPU is
+# already ~98% utilised at batch 4, so a larger batch only adds per-step work.
+# nbs stays 32, keeping the effective batch identical to the n and s runs.
+epochs: 50
+patience: 25
+imgsz: 1280
+batch: 4
+nbs: 32
+device: 0
+workers: 8
+amp: true
+cache: ram
+save_period: 5
+cos_lr: true

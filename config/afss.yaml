@@ -1,0 +1,12 @@
+# Course adaptation of Xie et al., CVPR 2026. See docs/AFSS.md for deviations.
+warmup_epochs: 5
+update_interval: 5
+easy_threshold: 0.85
+hard_threshold: 0.55
+easy_fraction: 0.02
+moderate_fraction: 0.4
+easy_review_gap: 10
+moderate_review_gap: 3
+score_confidence: 0.25
+score_iou: 0.5
+seed: 42

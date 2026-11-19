@@ -1,0 +1,15 @@
+# 50-epoch profile for the YOLO26s / YOLO26m size comparison.
+# Identical preprocessing to the n run so table-3 results stay comparable.
+# batch is held at 8 for s (fits 16 GB at 1280) and lowered to 4 for m via --batch on the CLI;
+# nbs stays 32 so the effective batch is constant across models.
+epochs: 50
+patience: 25
+imgsz: 1280
+batch: 8
+nbs: 32
+device: 0
+workers: 4
+amp: true
+cache: ram
+save_period: 5
+cos_lr: true

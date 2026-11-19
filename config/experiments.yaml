@@ -1,0 +1,6 @@
+yolo26n_baseline: {scale: n, dataset: full, strategy: baseline, suffix: baseline}
+yolo26s_baseline: {scale: s, dataset: full, strategy: baseline, suffix: baseline}
+yolo26m_baseline: {scale: m, dataset: full, strategy: baseline, suffix: baseline}
+best_tiled: {scale: best, dataset: tiled, strategy: baseline, suffix: tiled}
+best_afss: {scale: best, dataset: full, strategy: afss, suffix: afss}
+best_tiled_afss: {scale: best, dataset: tiled, strategy: afss, suffix: tiled_afss}

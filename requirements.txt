@@ -1,0 +1,8 @@
+# AFSS adapter is pinned to this trainer API. Install torch for your device separately.
+ultralytics==8.4.213
+PyYAML==6.0.3
+numpy>=1.26,<3
+Pillow>=10,<14
+matplotlib>=3.8,<4
+opencv-python>=4.8,<6
+psutil>=5.9,<8

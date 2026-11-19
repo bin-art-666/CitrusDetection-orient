@@ -1,0 +1,25 @@
+# Formal full-dataset GPU baseline. Overrides config/train.yaml.
+# Tuned for: RTX 4070 Ti SUPER 16 GB, 64 GB RAM, 32-core CPU, 2448x3264 source images.
+#
+# imgsz=1280: source images are 2448x3264 with ~70 small fruits each. YOLO26 at 1280
+#   keeps small-instance detail that 640 loses, while fitting in 15 GB VRAM at batch 8.
+# batch=8 / nbs=32: effective batch 32 via gradient accumulation, standard for detection.
+# workers=8: 32-core CPU can keep the GPU fed without oversubscribing RAM.
+# amp=true: CUDA mixed precision, safe on Ada (sm_89), roughly halves VRAM and speeds up ~1.5x.
+# cache=ram: dataset is ~580 images; caching removes decode cost each epoch (64 GB RAM available).
+# epochs=100 / patience=25: high-resolution small-object detection needs longer convergence.
+#
+# NOTE: AFSS experiments must keep workers=0, nbs=batch, mosaic=0 (see config/afss.yaml and
+# citrus/trainer.py). This profile is for baseline runs; use config/train_cpu.yaml-style
+# overrides for AFSS or keep the values below consistent with the AFSS constraints.
+epochs: 100
+patience: 25
+imgsz: 1280
+batch: 8
+nbs: 32
+device: 0
+workers: 8
+amp: true
+cache: ram
+save_period: 5
+cos_lr: true
